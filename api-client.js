@@ -112,7 +112,7 @@
     var round = null;
     var seq = 0;
     var pendingBet = null;
-    var history = [];
+    var history = [1.01, 1.7, 4.72, 1.21, 1.96, 48.69, 2.34, 1.08, 3.11, 1.44];
     var wins = [];
 
     function draw() {
@@ -234,10 +234,10 @@
         return Promise.resolve({
           balance: balance,
           currency: 'coins',
-          betLevels: [10, 25, 50, 100, 250, 500],
-          minBet: 10,
-          maxBet: 500,
-          autoCashout: { min: 1.25, max: 100, step: 0.25 },
+          betLevels: [100, 1000, 10000, 100000],
+          minBet: 100,
+          maxBet: 100000,
+          autoCashout: { min: 1.25, max: 100, step: 0.1 },
           history: history.slice(0, 14),
           demo: true
         });
@@ -252,7 +252,7 @@
         var stake = Math.round(Number(req.stake) || 0);
         var now = Date.now();
         if (!round) startRound();
-        if (stake < 10) return Promise.reject(mkErr('BAD_BET', 'stake below the minimum'));
+        if (stake < 100) return Promise.reject(mkErr('BAD_BET', 'stake below the minimum'));
         if (stake > balance) return Promise.reject(mkErr('INSUFFICIENT_FUNDS', 'not enough coins'));
         var id = 'bet-' + Date.now() + '-' + Math.floor(Math.random() * 1e4);
         var elapsed = now - round.startsAt;

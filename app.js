@@ -33,8 +33,8 @@
         return Promise.resolve({
           balance: kind === 'crash' ? 1400 : 1684,
           gems: 30000,
-          betLevels: [10, 25, 50, 100, 250, 500],
-          autoCashout: { min: 1.25, max: 100, step: 0.25 },
+          betLevels: [100, 1000, 10000, 100000],
+          autoCashout: { min: 1.25, max: 100, step: 0.1 },
           history: history
         });
       },
@@ -49,12 +49,12 @@
           history: history,
           topWinners: kind === 'crash' ? winners : undefined,
           balance: kind === 'crash' ? 1400 : 1684,
-          bet: kind === 'wait' ? null : { id: 'b1', stake: 50, cashed: false }
+          bet: kind === 'wait' ? null : { id: 'b1', stake: 100, cashed: false }
         });
       },
       bet: function () { return Promise.resolve({ betId: 'b1', roundId: 'preview', balance: 1584 }); },
       cashout: function () {
-        return Promise.resolve({ betId: 'b1', roundId: 'preview', multiplier: mult, payout: Math.round(50 * mult), balance: 1684 + Math.round(50 * mult) });
+        return Promise.resolve({ betId: 'b1', roundId: 'preview', multiplier: mult, payout: Math.round(100 * mult), balance: 1684 + Math.round(100 * mult) });
       }
     };
   }
@@ -71,7 +71,7 @@
   } else if (params.get('api') === 'bridge') {
     api = window.CrushApi.createBridgeApi();
   } else {
-    api = window.CrushApi.createDemoApi(10000, { lang: lang });
+    api = window.CrushApi.createDemoApi(100000, { lang: lang });
   }
 
   var game = window.Crush.createCrushGame({
@@ -90,7 +90,14 @@
   });
   window.game = game;
 
-  if (mode === 'cash') {
+  if (mode === 'cash' && params.get('go') === '1') {
     setTimeout(function () { game.cashOut(); }, 400);
+  }
+  if (mode === 'crash') {
+    setTimeout(function () {
+      var pod = document.querySelector('.rk-podium');
+      if (pod) { pod.style.transition = 'none'; pod.classList.add('rk-show'); }
+      document.querySelectorAll('.rk-toast').forEach(function (t) { t.style.display = 'none'; });
+    }, 1200);
   }
 })();

@@ -1,7 +1,8 @@
 /* Every label the game shows lives here. Arabic is the default, ?lang=en switches. */
 window.CRUSH_STRINGS = {
   ar: {
-    title: 'كـراش',
+    title: 'صاروخ',
+    ping: 'متصل',
     balance: 'الرصيد',
     gems: 'ألماس',
     bet: 'الرهان',
@@ -21,6 +22,18 @@ window.CRUSH_STRINGS = {
     lostShort: 'طارت',
     players: 'لاعبون',
     lastRounds: 'آخر الجولات',
+    roundHeight: 'ارتفاع الجولة',
+    waitTime: 'وقت الانتظار',
+    biggestWin: 'أكبر ربح',
+    vacant: 'منصب شاغر',
+    badges: 'شارات',
+    all: 'الجميع',
+    coins: 'العملة',
+    autoEscape: 'الهروب تلقائياً',
+    raiseBet: 'زيادة الرهان',
+    waitNext: 'انتظر الجولة القادمة',
+    noTopUp: 'الشحن غير متاح في النسخة التجريبية',
+
     winners: 'أكبر ٣ كسبوا',
     noWinners: 'محدش سحب الجولة دي',
     repeat: 'تكرار',
@@ -47,7 +60,8 @@ window.CRUSH_STRINGS = {
     autoHint: 'لو المضاعف وصل للرقم ده هيسحب لوحده'
   },
   en: {
-    title: 'CRUSH',
+    title: 'ROCKET',
+    ping: 'LIVE',
     balance: 'BALANCE',
     gems: 'GEMS',
     bet: 'BET',
@@ -67,6 +81,18 @@ window.CRUSH_STRINGS = {
     lostShort: 'FLEW',
     players: 'PLAYERS',
     lastRounds: 'LAST ROUNDS',
+    roundHeight: 'ROUND HEIGHT',
+    waitTime: 'WAIT TIME',
+    biggestWin: 'BIGGEST WIN',
+    vacant: 'VACANT SEAT',
+    badges: 'BADGES',
+    all: 'ALL',
+    coins: 'CURRENCY',
+    autoEscape: 'AUTO ESCAPE',
+    raiseBet: 'RAISE BET',
+    waitNext: 'WAIT FOR THE NEXT ROUND',
+    noTopUp: 'TOP-UP IS OFF IN THE DEMO',
+
     winners: 'TOP 3 WINS',
     noWinners: 'NOBODY CASHED OUT',
     repeat: 'REPEAT',
