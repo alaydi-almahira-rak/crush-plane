@@ -72,7 +72,7 @@
   } else if (params.get('api') === 'bridge') {
     api = window.CrushApi.createBridgeApi();
   } else {
-    api = window.CrushApi.createDemoApi(1000, { lang: lang });
+    api = window.CrushApi.createDemoApi(10000, { lang: lang });
   }
 
   var game = window.Crush.createCrushGame({
