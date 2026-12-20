@@ -281,6 +281,7 @@
         var payout = Math.round(round.bet.stake * m);
         round.bet.cashed = true;
         round.bet.multiplier = m;
+        round.bet.payout = payout;
         balance += payout;
         wins.unshift({ stake: round.bet.stake, multiplier: m, payout: payout, at: now });
         if (wins.length > 12) wins.pop();
