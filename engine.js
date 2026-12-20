@@ -382,7 +382,7 @@
     function axisTop() { return H * 0.17; }
     function axisBase() { return H * 0.80; }
     function axisMax(m) {
-      var need = Math.max(2, m * 1.18);
+      var need = Math.max(2, m * 1.5);
       var step = need > 6 ? 2 : (need > 3 ? 1 : 0.4);
       return Math.ceil(need / step) * step;
     }
