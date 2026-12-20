@@ -40,8 +40,9 @@ default in `app.js` (`params.get('lang') || 'ar'`). Labels live in `strings.js`.
 3. **Crashed.** The plane explodes at the crash point. Un-cashed bets are gone and
    the round goes into the history strip.
 
-Auto cashout cashes out by itself at your target. The blue button repeats your bet
-every round. The gold button speeds the flight up for testing.
+Auto cashout cashes out by itself at your target, and the repeat chip places the same
+bet again every round. When the plane flies away the top three cash-outs of that round
+slide in over the stage, then clear for the next round.
 
 ## Put it on your server
 
@@ -54,7 +55,7 @@ Nothing else is needed: no npm install, no bundler, no CDN.
 
 ## Notes
 
-- Credits in the demo are play money and the rounds are drawn in the browser. Real
+- Credits in the demo are play money and the rounds are drawn in the browser (reload the page for a fresh 10,000). Real
   payouts belong on your server: see `INTEGRATION.md`.
 - The diamonds counter is a placeholder your API can feed.
 - Coins only. No cash out, no real money. If real money ever enters, that is

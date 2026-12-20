@@ -50,7 +50,6 @@ POST /api/crash/round
   "now": 1797783086845,
   "serverSeedHash": "0c1129af...",
   "history": [1.24, 2.11, 1.02],
-  "players": [{ "name": "Salem", "multiplier": 1.62, "cashed": true, "lost": false }],
   "balance": 950,
   "bet": { "id": "bet-f3ff1a6b", "stake": 50, "cashed": false }
 }
@@ -62,8 +61,11 @@ POST /api/crash/round
   so a slow network cannot make the plane fly backwards.
 - `crashPoint` and `serverSeed` appear **only** in the `crashed` response. Do not
   send them earlier, or a modified client can cash out a millisecond before the crash.
-- `players` is optional. Send the live table and the page shows it instead of its
-  demo bots.
+- `topWinners` appears only in the `crashed` response: the three best cash-outs of
+  that round, `[{ "name": "Salem", "multiplier": 4.12, "payout": 412 }, { "me": true, ... }]`.
+  The page shows them for a few seconds after the crash, then clears the panel when
+  the next round opens. Mark the player's own row with `"me": true`. The panel is
+  never shown while the plane is in the air.
 - `bet` is this player's bet on this round, or `null`.
 
 ## 3. Bet
@@ -230,8 +232,8 @@ a pushed crash is exact.
 
 ## 11. Changing the maths
 
-The flight curve is at the top of `engine.js` (`GROWTH`, `EXP`) and in the mock
-server. It is display only: a server with a different curve still works, because the
+The flight curve is at the top of `engine.js` (`GROWTH = 0.10`, `EXP = 1.45`) and in
+the mock server. It is display only: a server with a different curve still works, because the
 page trusts the multiplier the server returns at cash-out. Keep the two close, or
 the number on screen will jump when the cash-out lands.
 

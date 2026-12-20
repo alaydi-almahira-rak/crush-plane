@@ -13,10 +13,10 @@ const path = require('path');
 const crypto = require('crypto');
 
 const PORT = process.env.PORT || 8080;
-const WAIT_MS = 6000;
-const CRASH_MS = 4000;
-const GROWTH = 0.06;
-const EXP = 1.5;
+const WAIT_MS = 5000;
+const CRASH_MS = 4200;
+const GROWTH = 0.10;
+const EXP = 1.45;
 const BET_LEVELS = [10, 25, 50, 100, 250, 500];
 
 function multAt(ms) { return ms > 0 ? 1 + GROWTH * Math.pow(ms / 1000, EXP) : 1; }
@@ -82,13 +82,15 @@ function snapshot() {
     countdownMs: Math.max(0, round.startsAt - now),
     serverSeedHash: round.hash,
     history: history.slice(0, 14),
-    players: [],
     balance,
     bet: round.bet ? { id: round.bet.id, stake: round.bet.stake, cashed: !!round.bet.cashed } : null
   };
   if (round.phase === 'crashed') {
     out.crashPoint = round.crashPoint;
     out.serverSeed = round.seed;
+    out.topWinners = round.bet && round.bet.cashed
+      ? [{ me: true, multiplier: round.bet.multiplier, payout: Math.round(round.bet.stake * round.bet.multiplier) }]
+      : [];
   }
   return out;
 }
@@ -175,6 +177,7 @@ const server = http.createServer(async function (req, res) {
     const m = Math.floor(multAt(elapsed) * 100) / 100;
     const payout = Math.round(round.bet.stake * m);
     round.bet.cashed = true;
+    round.bet.multiplier = m;
     balance += payout;
     const out = { betId: round.bet.id, roundId: round.id, multiplier: m, payout, balance };
     if (key) idempotency.set(key, out);

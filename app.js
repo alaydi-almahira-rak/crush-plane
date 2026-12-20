@@ -18,12 +18,11 @@
   var FROZEN = Date.now();
 
   function previewApi(kind, mult) {
-    var names = lang === 'en' ? ['Salem', 'Mona', 'Youssef', 'Laila'] : ['سالم', 'منى', 'يوسف', 'ليلى'];
-    var players = [
-      { name: names[0], multiplier: 1.62, cashed: true, lost: false },
-      { name: names[1], multiplier: 2.4, cashed: true, lost: false },
-      { name: names[2], multiplier: null, cashed: false, lost: false },
-      { name: names[3], multiplier: null, cashed: false, lost: false }
+    var names = lang === 'en' ? ['Salem', 'Mona', 'Youssef'] : ['سالم', 'منى', 'يوسف'];
+    var winners = [
+      { name: names[0], multiplier: 4.12, payout: 412 },
+      { name: names[1], multiplier: 2.65, payout: 265 },
+      { me: true, multiplier: 1.9, payout: 95 }
     ];
     var history = [1.24, 2.11, 1.02, 5.42, 1.87, 3.05, 1.33, 12.4, 1.15, 2.66, 1.01, 4.2];
     var phase = kind === 'wait' ? 'waiting' : (kind === 'crash' ? 'crashed' : 'flying');
@@ -48,7 +47,7 @@
           countdownMs: kind === 'wait' ? 3400 : 0,
           crashPoint: kind === 'crash' ? mult : undefined,
           history: history,
-          players: players,
+          topWinners: kind === 'crash' ? winners : undefined,
           balance: kind === 'crash' ? 1400 : 1684,
           bet: kind === 'wait' ? null : { id: 'b1', stake: 50, cashed: false }
         });

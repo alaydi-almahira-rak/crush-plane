@@ -104,8 +104,8 @@
   function createDemoApi(startBalance, options) {
     var opts = options || {};
     var math = global.Crush.math;
-    var WAIT_MS = opts.waitMs || 6000;
-    var CRASH_MS = opts.crashMs || 4000;
+    var WAIT_MS = opts.waitMs || 5000;
+    var CRASH_MS = opts.crashMs || 4200;
     var BALANCE0 = startBalance == null ? 1000 : startBalance;
 
     var balance = BALANCE0;
@@ -180,6 +180,17 @@
       }
     }
 
+    function topWinners() {
+      var list = round.players.filter(function (p) { return p.cashed && p.multiplier; }).map(function (p) {
+        return { name: p.name, multiplier: p.multiplier, payout: Math.round(p.stake * p.multiplier) };
+      });
+      if (round.bet && round.bet.cashed) {
+        list.push({ me: true, multiplier: round.bet.multiplier, payout: round.bet.payout });
+      }
+      list.sort(function (x, y) { return y.payout - x.payout; });
+      return list.slice(0, 3);
+    }
+
     function snapshot() {
       var now = Date.now();
       if (!round) startRound();
@@ -207,14 +218,12 @@
         now: now,
         countdownMs: Math.max(0, round.startsAt - now),
         history: history.slice(0, 14),
-        players: round.players.map(function (p) {
-          return { name: p.name, multiplier: p.multiplier, cashed: p.cashed, lost: p.lost };
-        }),
         bet: round.bet ? { id: round.bet.id, stake: round.bet.stake, cashed: !!round.bet.cashed } : null
       };
 
       if (round.phase === 'crashed') {
         out.crashPoint = round.crashPoint;
+        out.topWinners = topWinners();
         if (elapsed > math.msAt(round.crashPoint) + CRASH_MS) startRound();
       }
       return out;
